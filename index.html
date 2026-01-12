@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Voice Interview & English Learning Bot</title>
+    <link rel="stylesheet" href="ai_voice_interview_bot.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>AI Voice Coach</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#interview" class="nav-link">Interview Practice</a></li>
+                <li><a href="#english" class="nav-link">English Practice</a></li>
+                <li><a href="#feedback" class="nav-link">Feedback</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="container">
+                <h2>Welcome to AI Voice Interview & English Learning Bot</h2>
+                <p>Practice your English speaking skills and prepare for interviews with our AI-powered assistant. Improve your pronunciation, grammar, and confidence with real-time feedback.</p>
+                
+                <div class="features">
+                    <div class="feature-card">
+                        <h3>🎤 Interview Practice</h3>
+                        <p>Experience realistic mock interviews with HR and technical questions</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🗣️ English Practice</h3>
+                        <p>Improve your daily conversation skills with interactive exercises</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>📊 Feedback & Scoring</h3>
+                        <p>Get detailed feedback on your grammar, pronunciation, and confidence</p>
+                    </div>
+                </div>
+                
+                <div class="cta-buttons">
+                    <button class="btn primary-btn" onclick="switchToSection('interview')">Start Interview Practice</button>
+                    <button class="btn secondary-btn" onclick="switchToSection('english')">Start English Practice</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interview Practice Section -->
+        <section id="interview" class="section">
+            <div class="container">
+                <h2>Interview Practice Mode</h2>
+                <p>Prepare for your next interview with our AI interviewer. Speak clearly and answer the questions to receive feedback.</p>
+                
+                <div class="interview-container">
+                    <div class="ai-response">
+                        <h3>AI Interviewer:</h3>
+                        <p id="ai-question">Hello! I'm your AI interviewer. Let's start with a simple question: What is your name and tell me about yourself?</p>
+                    </div>
+                    
+                    <div class="user-input">
+                        <h3>Your Answer:</h3>
+                        <div id="user-transcript" class="transcript-box">Your speech will appear here...</div>
+                    </div>
+                    
+                    <div class="controls">
+                        <button id="start-btn" class="btn primary-btn">Start Speaking</button>
+                        <button id="stop-btn" class="btn secondary-btn">Stop</button>
+                        <button id="next-btn" class="btn accent-btn">Next Question</button>
+                        <button id="perfect-btn" class="btn secondary-btn" onclick="showPerfectAnswer()">Show Perfect Answer</button>
+                    </div>
+                    
+                    <div class="category-selector">
+                        <h3>Select Interview Category:</h3>
+                        <div class="category-buttons">
+                            <button class="btn secondary-btn" onclick="switchInterviewCategory('hr')">HR Questions</button>
+                            <button class="btn secondary-btn" onclick="switchInterviewCategory('cseFundamentals')">CSE Fundamentals</button>
+                            <button class="btn secondary-btn" onclick="switchInterviewCategory('programming')">Programming</button>
+                            <button class="btn secondary-btn" onclick="switchInterviewCategory('dsa')">DSA</button>
+                            <button class="btn secondary-btn" onclick="switchInterviewCategory('webTech')">Web Technologies</button>
+                            <button class="btn secondary-btn" onclick="switchInterviewCategory('projectBased')">Project Based</button>
+                            <button class="btn secondary-btn" onclick="switchInterviewCategory('behavioral')">Behavioral</button>
+                        </div>
+                    </div>
+                    
+                    <div class="feedback-section">
+                        <h3>Feedback:</h3>
+                        <div id="interview-feedback" class="feedback-box">
+                            <p>Feedback will appear here after you respond...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- English Practice Section -->
+        <section id="english" class="section">
+            <div class="container">
+                <h2>English Practice Mode</h2>
+                <p>Improve your English speaking skills with daily conversations and exercises.</p>
+                
+                <div class="english-container">
+                    <div class="ai-response">
+                        <h3>AI Tutor:</h3>
+                        <p id="ai-english-prompt">Hello! Let's start with a simple conversation. How was your day today?</p>
+                    </div>
+                    
+                    <div class="user-input">
+                        <h3>Your Response:</h3>
+                        <div id="english-transcript" class="transcript-box">Your speech will appear here...</div>
+                    </div>
+                    
+                    <div class="controls">
+                        <button id="english-start-btn" class="btn primary-btn">Start Speaking</button>
+                        <button id="english-stop-btn" class="btn secondary-btn">Stop</button>
+                        <button id="english-next-btn" class="btn accent-btn">Next Prompt</button>
+                        <button id="perfect-english-btn" class="btn secondary-btn" onclick="showPerfectEnglishAnswer()">Show Perfect Answer</button>
+                    </div>
+                    
+                    <div class="english-mode-selector">
+                        <h3>Practice Mode:</h3>
+                        <div class="mode-buttons">
+                            <button class="btn secondary-btn english-mode-btn" onclick="switchEnglishMode('daily')">Daily English</button>
+                            <button class="btn secondary-btn english-mode-btn" onclick="switchEnglishMode('sentence')">Sentence Practice</button>
+                            <button class="btn secondary-btn english-mode-btn" onclick="switchEnglishMode('seminar')">Seminar Practice</button>
+                            <button class="btn secondary-btn english-mode-btn" onclick="switchEnglishMode('thinkSpeak')">Think & Speak</button>
+                        </div>
+                    </div>
+                    
+                    <div class="feedback-section">
+                        <h3>Feedback:</h3>
+                        <div id="english-feedback" class="feedback-box">
+                            <p>Feedback will appear here after you respond...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feedback Section -->
+        <section id="feedback" class="section">
+            <div class="container">
+                <h2>Performance Feedback</h2>
+                <p>Track your progress and see detailed feedback on your English skills.</p>
+                
+                <div class="feedback-container">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Grammar Score</h3>
+                            <div class="score-bar">
+                                <div id="grammar-score" class="score-fill" style="width: 75%;">75%</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Pronunciation</h3>
+                            <div class="score-bar">
+                                <div id="pronunciation-score" class="score-fill" style="width: 80%;">80%</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Confidence</h3>
+                            <div class="score-bar">
+                                <div id="confidence-score" class="score-fill" style="width: 70%;">70%</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Fluency</h3>
+                            <div class="score-bar">
+                                <div id="fluency-score" class="score-fill" style="width: 65%;">65%</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="detailed-feedback">
+                        <h3>Detailed Analysis</h3>
+                        <div id="detailed-feedback-content" class="feedback-box">
+                            <p>Your grammar is improving! Try to use more complex sentence structures.</p>
+                            <p>Pronunciation is good overall, but work on the 'th' sound.</p>
+                            <p>Confidence is building, keep practicing to speak more fluently.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="golden-strategy">
+                        <h3>Golden Interview Strategy (Top Companies)</h3>
+                        <div class="strategy-content">
+                            <ul>
+                                <li>✅ Speak clearly in English</li>
+                                <li>✅ Explain with simple examples</li>
+                                <li>✅ Don't say "I don't know" → say "I am not sure, but I am learning this concept."</li>
+                                <li>✅ Structure answers using STAR method (Situation, Task, Action, Result)</li>
+                                <li>✅ Show confidence and enthusiasm</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="suggestions">
+                        <h3>Improvement Suggestions</h3>
+                        <ul id="suggestions-list">
+                            <li>Practice using more idiomatic expressions</li>
+                            <li>Work on sentence transitions for better fluency</li>
+                            <li>Focus on pronunciation of individual sounds</li>
+                            <li>Try to speak more complex sentences</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <a href="#" class="footer-logo">AI Voice Coach</a>
+            <p class="footer-description">Enhance your interview skills and English proficiency with our AI-powered platform. Practice with realistic mock interviews and receive instant feedback on your performance.</p>
+            <div class="footer-bottom">
+                <p>&copy; 2025 AI Voice Interview Coach. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="ai_voice_interview_bot.js"></script>
+</body>
+</html>
